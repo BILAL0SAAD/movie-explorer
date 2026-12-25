@@ -1,0 +1,69 @@
+<footer class="main-footer">
+  <div class="footer-content">
+    <!-- Footer Top Section -->
+    <div class="footer-top">
+      <!-- Brand Section -->
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="logo-icon">🎬</span>
+          <h3>Movie Explorer</h3>
+        </div>
+        <p class="footer-description">
+          Your ultimate destination for discovering amazing movies. Search,
+          explore, and build your personal collection of favorites.
+        </p>
+        <div class="footer-stats">
+          <span class="stat-item">📚 12+ Movies</span>
+          <span class="stat-item">⭐ High Quality</span>
+          <span class="stat-item">📱 Mobile Friendly</span>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h4>Features</h4>
+        <ul class="footer-links">
+          <li *ngFor="let link of footerLinks.features">
+            <a [href]="link.url">{{ link.name }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- About Links -->
+      <div class="footer-section">
+        <h4>About</h4>
+        <ul class="footer-links">
+          <li *ngFor="let link of footerLinks.about">
+            <a [href]="link.url">{{ link.name }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Social Links -->
+      <div class="footer-section">
+        <h4>Connect</h4>
+        <div class="social-links">
+          <a
+            *ngFor="let social of footerLinks.social"
+            [href]="social.url"
+            class="social-link"
+            [title]="social.name"
+          >
+            {{ social.icon }}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <p class="copyright">
+          © {{ currentYear }} Movie Explorer. Built with ❤️ using Angular
+          {{ getAngularVersion() }}
+        </p>
+        <p class="tech-info">Made with Angular 20 • TypeScript • Signals</p>
+      </div>
+    </div>
+  </div>
+</footer>

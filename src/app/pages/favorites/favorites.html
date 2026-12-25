@@ -1,0 +1,46 @@
+<div class="favorites-page">
+  <!-- Page Header -->
+  <div class="favorites-header">
+    <h1>💖 Your Favorites</h1>
+    <p *ngIf="favoritesService.favoriteCount() > 0">
+      You have {{ favoritesService.favoriteCount() }} favorite movie{{
+        favoritesService.favoriteCount() === 1 ? "" : "s"
+      }}
+    </p>
+    <p *ngIf="favoritesService.favoriteCount() === 0">
+      No favorite movies yet. Start browsing and add some!
+    </p>
+  </div>
+
+  <!-- Clear All Button -->
+  <div class="favorites-actions" *ngIf="favoritesService.favoriteCount() > 0">
+    <button
+      class="clear-all-button"
+      (click)="onClearAllFavorites()"
+      type="button"
+    >
+      🗑️ Clear All Favorites
+    </button>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-favorites" *ngIf="favoritesService.favoriteCount() === 0">
+    <div class="empty-content">
+      <h2>🎬 No favorites yet!</h2>
+      <p>
+        Discover amazing movies and click the heart icon to add them to your
+        favorites.
+      </p>
+      <a routerLink="/search" class="browse-button"> 🔍 Browse Movies </a>
+    </div>
+  </div>
+
+  <!-- Favorite Movies List -->
+  <div *ngIf="favoritesService.favoriteCount() > 0">
+    <app-movie-list
+      [movies]="favoritesService.getFavoriteMovies(allMovies)"
+      [title]="'Your Favorite Movies'"
+    >
+    </app-movie-list>
+  </div>
+</div>

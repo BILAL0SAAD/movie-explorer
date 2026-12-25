@@ -1,0 +1,106 @@
+<div class="filters-container">
+  <!-- Filter Header -->
+  <div class="filters-header" (click)="toggleCollapse()">
+    <h3>🎛️ Filters & Sort</h3>
+    <button class="collapse-button" [class.collapsed]="isCollapsed">
+      {{ isCollapsed ? "▼" : "▲" }}
+    </button>
+  </div>
+
+  <!-- Filter Content -->
+  <div class="filters-content" [class.collapsed]="isCollapsed">
+    <!-- Genre Filter -->
+    <div class="filter-group">
+      <label class="filter-label">Genre</label>
+      <select
+        class="filter-select"
+        [(ngModel)]="filters.genre"
+        (change)="onFiltersChange()"
+      >
+        <option value="">All Genres</option>
+        <option *ngFor="let genre of genres" [value]="genre">
+          {{ genre }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Rating Range -->
+    <div class="filter-group">
+      <label class="filter-label">Rating Range</label>
+      <div class="range-inputs">
+        <div class="range-input">
+          <label>Min</label>
+          <input
+            type="number"
+            min="0"
+            max="10"
+            step="0.1"
+            [(ngModel)]="filters.minRating"
+            (input)="onFiltersChange()"
+            class="range-field"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Year Range -->
+    <div class="filter-group">
+      <label class="filter-label">Year Range</label>
+      <div class="range-inputs">
+        <div class="range-input">
+          <label>From</label>
+          <input
+            type="number"
+            min="1900"
+            max="2024"
+            [(ngModel)]="filters.minYear"
+            (input)="onFiltersChange()"
+            class="range-field"
+          />
+        </div>
+        <div class="range-input">
+          <label>To</label>
+          <input
+            type="number"
+            min="1900"
+            max="2024"
+            [(ngModel)]="filters.maxYear"
+            (input)="onFiltersChange()"
+            class="range-field"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Sort Options -->
+    <div class="filter-group">
+      <label class="filter-label">Sort By</label>
+      <div class="sort-controls">
+        <select
+          class="filter-select"
+          [(ngModel)]="filters.sortBy"
+          (change)="onFiltersChange()"
+        >
+          <option value="rating">Rating</option>
+          <option value="year">Year</option>
+          <option value="title">Title</option>
+        </select>
+        <select
+          class="filter-select"
+          [(ngModel)]="filters.sortOrder"
+          (change)="onFiltersChange()"
+        >
+          <option value="desc">High to Low</option>
+          <option value="asc">Low to High</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Reset Button -->
+    <div class="filter-actions">
+      <button class="reset-button" (click)="resetFilters()">
+        🔄 Reset All Filters
+      </button>
+    </div>
+  </div>
+</div>

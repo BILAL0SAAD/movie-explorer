@@ -1,0 +1,24 @@
+<div class="error-container">
+  <div class="error-content">
+    <div class="error-icon">{{ icon }}</div>
+    <h2 class="error-title">{{ title }}</h2>
+    <p class="error-message">{{ message }}</p>
+
+    <div class="error-actions">
+      <button
+        class="error-button primary"
+        *ngIf="showRetry"
+        (click)="onRetry()"
+      >
+        🔄 Try Again
+      </button>
+      <button
+        class="error-button secondary"
+        *ngIf="showHome"
+        (click)="onGoHome()"
+      >
+        🏠 Go Home
+      </button>
+    </div>
+  </div>
+</div>

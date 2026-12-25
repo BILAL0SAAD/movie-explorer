@@ -1,0 +1,125 @@
+<div
+  class="movie-card"
+  [class.loading]="imageLoading"
+  (click)="navigateToDetail()"
+  (keydown)="onKeyDown($event)"
+  tabindex="0"
+  role="button"
+  [attr.aria-label]="'View details for ' + movie.title"
+>
+  <!-- Movie Poster Container -->
+  <div class="poster-container">
+    <!-- Background Image -->
+    <div
+      class="poster-background"
+      [style.backgroundImage]="'url(' + movie.poster + ')'"
+    ></div>
+
+    <!-- Main Poster Image -->
+    <img
+      class="poster-image"
+      [src]="movie.poster"
+      [alt]="movie.title + ' poster'"
+      (load)="onImageLoad()"
+      (error)="onImageError($event)"
+      loading="lazy"
+    />
+
+    <!-- Gradient Overlay -->
+    <div class="poster-overlay"></div>
+
+    <!-- Top Bar with Rating and Heart -->
+    <div class="card-top-bar">
+      <!-- Rating Badge -->
+      <div
+        class="rating-badge"
+        [style.background]="getRatingColor(movie.rating)"
+      >
+        <span class="rating-stars">{{ getRatingStars(movie.rating) }}</span>
+        <span class="rating-number">{{ movie.rating.toFixed(1) }}</span>
+      </div>
+
+      <!-- Favorite Heart Button -->
+      <button
+        class="heart-button"
+        [ngClass]="{ favorited: favoritesService.isFavorite(movie.id) }"
+        (click)="onToggleFavorite($event)"
+        (keydown)="onHeartKeyDown($event)"
+        [attr.aria-label]="getHeartAriaLabel()"
+        type="button"
+      >
+        <span class="heart-icon">{{ getHeartIcon() }}</span>
+      </button>
+    </div>
+
+    <!-- Hover Info Overlay -->
+    <div class="hover-info">
+      <div class="quick-info">
+        <span class="year-badge">{{ movie.year }}</span>
+        <span class="duration-badge">{{ formatDuration(movie.duration) }}</span>
+      </div>
+      <div class="genre-tags">
+        <span class="genre-tag" *ngFor="let genre of movie.genre.slice(0, 2)">
+          {{ genre }}
+        </span>
+      </div>
+      <div class="director-info">
+        <span class="director-label">Director</span>
+        <span class="director-name">{{ movie.director }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Movie Information -->
+  <div class="movie-info">
+    <!-- Title -->
+    <h3 class="movie-title" [title]="movie.title">{{ movie.title }}</h3>
+
+    <!-- Quick Meta Info -->
+    <div class="movie-meta">
+      <div class="meta-left">
+        <span class="year">{{ movie.year }}</span>
+        <span class="separator">•</span>
+        <span class="genre-preview">{{ getGenresText(movie.genre) }}</span>
+      </div>
+      <div class="meta-right">
+        <span class="duration">{{ formatDuration(movie.duration) }}</span>
+      </div>
+    </div>
+
+    <!-- Cast Preview -->
+    <div class="cast-preview">
+      <span class="cast-label">Starring:</span>
+      <span class="cast-names">{{ getCastPreview(movie.cast) }}</span>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="action-bar">
+      <button
+        class="action-button primary"
+        (click)="navigateToDetail()"
+        (keydown)="onKeyDown($event)"
+        [attr.aria-label]="'View details for ' + movie.title"
+        type="button"
+      >
+        <span class="action-icon">▶️</span>
+        <span>Details</span>
+      </button>
+      <button
+        class="action-button secondary"
+        (click)="onToggleFavorite($event)"
+        (keydown)="onHeartKeyDown($event)"
+        [attr.aria-label]="getHeartAriaLabel()"
+        type="button"
+      >
+        <span class="action-icon">{{ getHeartIcon() }}</span>
+        <span>Favorite</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-overlay" *ngIf="imageLoading">
+    <div class="loading-spinner"></div>
+  </div>
+</div>

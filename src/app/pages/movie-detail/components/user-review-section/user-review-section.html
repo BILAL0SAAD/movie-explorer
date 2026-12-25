@@ -1,0 +1,32 @@
+<!-- components/user-review-section/user-review-section.component.html -->
+<div class="user-review-section" *ngIf="getUserReview()">
+  <div class="section-container">
+    <h3 class="section-title">Your Review</h3>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-rating-info">
+          <app-star-rating
+            [rating]="getUserReview().rating"
+            [readonly]="true"
+            size="medium"
+          ></app-star-rating>
+          <span class="review-date">
+            Reviewed on {{ formatDate(getUserReview().dateAdded) }}
+          </span>
+        </div>
+      </div>
+      <p class="review-comment" *ngIf="getUserReview().comment">
+        "{{ getUserReview().comment }}"
+      </p>
+      <div class="review-tags" *ngIf="getUserReview().tags.length > 0">
+        <span class="review-tag" *ngFor="let tag of getUserReview().tags">
+          {{ tag }}
+        </span>
+      </div>
+      <button class="edit-review-btn" (click)="onEditReview()">
+        <span class="btn-icon">✏️</span>
+        <span>Edit Review</span>
+      </button>
+    </div>
+  </div>
+</div>

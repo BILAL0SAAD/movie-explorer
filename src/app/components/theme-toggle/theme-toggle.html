@@ -1,0 +1,23 @@
+<button
+  class="theme-toggle-button"
+  (click)="onToggleTheme()"
+  [attr.aria-label]="getThemeLabel()"
+  type="button"
+>
+  <div class="toggle-container">
+    <!-- Theme Icon -->
+    <span class="theme-icon" [class.dark]="themeService.isDarkMode()">
+      {{ getThemeIcon() }}
+    </span>
+
+    <!-- Toggle Switch -->
+    <div class="toggle-switch" [class.active]="themeService.isDarkMode()">
+      <div class="toggle-slider"></div>
+    </div>
+
+    <!-- Optional Label -->
+    <span class="toggle-label">
+      {{ themeService.isDarkMode() ? "Dark" : "Light" }}
+    </span>
+  </div>
+</button>

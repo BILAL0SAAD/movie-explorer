@@ -1,0 +1,469 @@
+.movie-card {
+  position: relative;
+  background: var(--bg-primary);
+  border-radius: 12px; /* Align with global .card border-radius */
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px var(--shadow-light),
+    0 2px 4px -1px var(--shadow-light); /* Align with global .card shadow */
+  transition: all 0.3s ease; /* Align with global transition */
+  cursor: pointer;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(0);
+  border: 1px solid var(--border-color);
+}
+
+.movie-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px -12px var(--shadow-heavy),
+    0 0 σω 1px var(--border-color);
+}
+
+/* Poster Container */
+.poster-container {
+  position: relative;
+  height: 350px;
+  overflow: hidden;
+  background: var(
+    --bg-tertiary
+  ); /* Use theme variable instead of hardcoded gradient */
+}
+
+/* Background Image for Blur Effect */
+.poster-background {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(20px);
+  opacity: 0.3;
+  transition: all 0.3s ease; /* Align with global transition */
+}
+
+.movie-card:hover .poster-background {
+  transform: scale(1.1);
+  opacity: 0.5;
+}
+
+/* Main Poster Image */
+.poster-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.3s ease; /* Align with global transition */
+  z-index: 2;
+}
+
+.movie-card:hover .poster-image {
+  transform: scale(1.05);
+}
+
+/* Gradient Overlay */
+.poster-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.2) 50%,
+    rgba(0, 0, 0, 0.8) 100%
+  ); /* Keep gradient as it’s specific to poster-overlay */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 3;
+}
+
+.movie-card:hover .poster-overlay {
+  opacity: 1;
+}
+
+/* Top Bar */
+.card-top-bar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 10;
+}
+
+/* Rating Badge */
+.rating-badge {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 12px; /* Align with global .card border-radius */
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s ease; /* Align with global transition */
+}
+
+.movie-card:hover .rating-badge {
+  background: var(--rating-color, rgba(0, 0, 0, 0.9));
+  transform: scale(1.05);
+}
+
+.rating-stars {
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--text-primary); /* Use theme variable */
+}
+
+.rating-number {
+  color: var(--text-primary); /* Use theme variable */
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+/* Heart Button */
+.heart-button {
+  background: var(--bg-primary); /* Use theme variable */
+  backdrop-filter: blur(10px);
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease; /* Align with global transition */
+  box-shadow: 0 4px 12px var(--shadow-light);
+}
+
+.heart-button:hover {
+  background: var(--bg-secondary); /* Use theme variable */
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px var(--shadow-medium);
+}
+
+.heart-button.favorited {
+  background: var(--error-color); /* Use theme variable for favorited state */
+}
+
+.heart-button.favorited .heart-icon {
+  animation: heartBeat 0.6s ease-in-out;
+}
+
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+.heart-icon {
+  font-size: 1.25rem;
+  color: var(--text-primary); /* Use theme variable */
+  transition: transform 0.2s ease;
+}
+
+/* Hover Info Overlay */
+.hover-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.8) 30%,
+    rgba(0, 0, 0, 0.95) 100%
+  ); /* Keep gradient as it’s specific to hover-info */
+  transform: translateY(100%);
+  transition: transform 0.3s ease; /* Align with global transition */
+  z-index: 4;
+}
+
+.movie-card:hover .hover-info {
+  transform: translateY(0);
+}
+
+.quick-info {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.year-badge,
+.duration-badge {
+  background: var(--bg-tertiary); /* Use theme variable */
+  color: var(--text-primary); /* Use theme variable */
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.genre-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.genre-tag {
+  background: var(--primary-color); /* Use theme variable */
+  color: var(--text-primary); /* Use theme variable */
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.director-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.director-label {
+  color: var(--text-secondary); /* Use theme variable */
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.director-name {
+  color: var(--text-primary); /* Use theme variable */
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+/* Movie Info Section */
+.movie-info {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg-primary); /* Use theme variable */
+}
+
+.movie-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary); /* Use theme variable */
+  margin: 0;
+  line-height: 1.3;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.movie-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.meta-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary); /* Use theme variable */
+  font-size: 0.875rem;
+}
+
+.separator {
+  color: var(--text-tertiary); /* Use theme variable */
+}
+
+.meta-right {
+  color: var(--primary-color); /* Use theme variable */
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.cast-preview {
+  color: var(--text-primary); /* Use theme variable */
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.cast-label {
+  font-weight: 600;
+  color: var(--text-secondary); /* Use theme variable */
+}
+
+.cast-names {
+  color: var(--text-primary); /* Use theme variable */
+}
+
+/* Action Bar */
+.action-bar {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.action-button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px; /* Align with global button border-radius */
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease; /* Align with global button transition */
+}
+
+.action-button.primary {
+  background: var(--primary-color); /* Use theme variable */
+  color: var(--text-primary); /* Use theme variable */
+}
+
+.action-button.primary:hover {
+  background: var(--primary-hover); /* Use theme variable */
+  transform: translateY(-1px);
+}
+
+.action-button.secondary {
+  background: var(--bg-tertiary); /* Use theme variable */
+  color: var(--text-primary); /* Use theme variable */
+}
+
+.action-button.secondary:hover {
+  background: var(--bg-secondary); /* Use theme variable */
+  transform: translateY(-1px);
+}
+
+.action-icon {
+  font-size: 0.875rem;
+}
+
+/* Loading State */
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-primary); /* Use theme variable */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--bg-tertiary); /* Use theme variable */
+  border-top: 3px solid var(--primary-color); /* Use theme variable */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.movie-card.loading .poster-image {
+  opacity: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .poster-container {
+    height: 300px;
+  }
+
+  .movie-info {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--bg-primary); /* Use theme variable */
+  }
+
+  .movie-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text-primary); /* Use theme variable */
+    margin: 0;
+    line-height: 1.3;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .action-bar {
+    flex-direction: column;
+  }
+
+  .card-top-bar {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+  }
+
+  .heart-button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .movie-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hover-info {
+    padding: 16px;
+  }
+}
+
+/* Focus States for Accessibility */
+.heart-button:focus,
+.action-button:focus {
+  outline: 2px solid var(--primary-color); /* Use theme variable */
+  outline-offset: 2px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .movie-card,
+  .poster-image,
+  .heart-button,
+  .action-button {
+    transition: none; /* Align with global reduced motion */
+  }
+
+  .heart-button.favorited .heart-icon {
+    animation: none;
+  }
+}

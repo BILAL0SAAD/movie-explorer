@@ -1,0 +1,17 @@
+<div class="movie-list">
+  <h2 class="list-title">{{ title }}</h2>
+
+  <div class="movies-grid" *ngIf="movies.length > 0; else noMovies">
+    <app-movie-card
+      *ngFor="let movie of movies; trackBy: trackByMovieId"
+      [movie]="movie"
+    >
+    </app-movie-card>
+  </div>
+
+  <ng-template #noMovies>
+    <div class="no-movies">
+      <p>🎬 No movies found</p>
+    </div>
+  </ng-template>
+</div>

@@ -1,0 +1,45 @@
+<!-- video-modal.component.html -->
+<div
+  class="video-modal-overlay"
+  *ngIf="isOpen"
+  (click)="handleBackdropClick($event)"
+  tabindex="0"
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-label]="'Playing: ' + title"
+>
+  <div class="video-modal-container">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <h3 class="modal-title">{{ title }}</h3>
+      <button
+        class="close-button"
+        (click)="closeModal()"
+        aria-label="Close video"
+        type="button"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Video Container -->
+    <div class="video-container">
+      <iframe
+        *ngIf="safeVideoUrl"
+        [src]="safeVideoUrl"
+        [title]="title"
+        frameborder="0"
+        allowfullscreen
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        class="video-iframe"
+      >
+      </iframe>
+
+      <!-- Loading State -->
+      <div class="video-loading" *ngIf="!safeVideoUrl">
+        <div class="loading-spinner"></div>
+        <p>Loading trailer...</p>
+      </div>
+    </div>
+  </div>
+</div>

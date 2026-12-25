@@ -1,0 +1,137 @@
+<!-- components/movie-hero/movie-hero.component.html -->
+<div class="movie-hero">
+  <div
+    class="hero-background"
+    [style.background-image]="'url(' + movie.poster + ')'"
+  ></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <!-- Movie Poster -->
+    <div class="hero-poster">
+      <img [src]="movie.poster" [alt]="movie.title + ' poster'" />
+      <button
+        class="favorite-button"
+        [class.favorited]="favoritesService.isFavorite(movie.id)"
+        (click)="toggleFavorite()"
+        [attr.aria-label]="
+          favoritesService.isFavorite(movie.id)
+            ? 'Remove from favorites'
+            : 'Add to favorites'
+        "
+      >
+        {{ favoritesService.isFavorite(movie.id) ? "❤️" : "🤍" }}
+      </button>
+    </div>
+
+    <!-- Movie Info -->
+    <div class="hero-info">
+      <h1 class="movie-title">{{ movie.title }}</h1>
+
+      <!-- Rating and Meta -->
+      <div class="movie-meta">
+        <div class="rating-section">
+          <!-- IMDb Rating -->
+          <div
+            class="rating-badge"
+            [style.background-color]="getRatingColor(movie.rating)"
+          >
+            <span class="rating-stars">{{ getRatingStars(movie.rating) }}</span>
+            <span class="rating-number">{{ movie.rating }}/10</span>
+          </div>
+
+          <!-- User Rating -->
+          <div class="user-rating" *ngIf="getUserReview()">
+            <span class="rating-label">Your Rating:</span>
+            <app-star-rating
+              [rating]="getUserReview().rating"
+              [readonly]="true"
+              size="small"
+            ></app-star-rating>
+          </div>
+        </div>
+
+        <div class="meta-info">
+          <span class="year">{{ movie.year }}</span>
+          <span class="separator">•</span>
+          <span class="duration">{{ formatDuration(movie.duration) }}</span>
+          <span class="separator">•</span>
+          <span class="director">{{ movie.director }}</span>
+        </div>
+      </div>
+
+      <!-- Genres -->
+      <div class="genre-list">
+        <span class="genre-tag" *ngFor="let genre of movie.genre">
+          {{ genre }}
+        </span>
+      </div>
+
+      <!-- Description -->
+      <p class="movie-description">{{ movie.description }}</p>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <!-- Play Trailer Button -->
+        <button
+          class="action-btn primary"
+          *ngIf="hasTrailer()"
+          (click)="trailerRequested.emit()"
+        >
+          <span class="btn-icon">▶️</span>
+          <span>Play Trailer</span>
+        </button>
+
+        <!-- Add Review Button -->
+        <button class="action-btn secondary" (click)="reviewRequested.emit()">
+          <span class="btn-icon">⭐</span>
+          <span>{{ getUserReview() ? "Edit Review" : "Add Review" }}</span>
+        </button>
+
+        <!-- Watchlist Dropdown -->
+        <div class="watchlist-dropdown">
+          <button class="action-btn tertiary watchlist-toggle">
+            <span class="btn-icon">📋</span>
+            <span>Add to List</span>
+            <span class="dropdown-arrow">▼</span>
+          </button>
+          <div class="watchlist-menu">
+            <div
+              *ngFor="let watchlist of watchlistsService.allWatchlists()"
+              class="watchlist-item"
+              (click)="
+                watchlistsService.isMovieInWatchlist(watchlist.id, movie.id)
+                  ? removeFromWatchlist(watchlist.id)
+                  : addToWatchlist(watchlist.id)
+              "
+            >
+              <span class="watchlist-icon">{{ watchlist.icon }}</span>
+              <span class="watchlist-name">{{ watchlist.name }}</span>
+              <span
+                class="watchlist-check"
+                *ngIf="
+                  watchlistsService.isMovieInWatchlist(watchlist.id, movie.id)
+                "
+              >
+                ✓
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Favorite Toggle -->
+        <button class="action-btn quaternary" (click)="toggleFavorite()">
+          <span class="btn-icon">{{
+            favoritesService.isFavorite(movie.id) ? "❤️" : "🤍"
+          }}</span>
+          <span
+            >{{
+              favoritesService.isFavorite(movie.id) ? "Remove from" : "Add to"
+            }}
+            Favorites</span
+          >
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

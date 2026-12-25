@@ -1,0 +1,63 @@
+<!-- movie-detail.component.html -->
+
+<!-- Loading State -->
+<div class="loading-container" *ngIf="loading">
+  <div class="loading-spinner"></div>
+  <p>Loading movie details...</p>
+</div>
+
+<!-- Error State -->
+<div class="error-container" *ngIf="error && !loading">
+  <div class="error-content">
+    <h2>🎬 Movie Not Found</h2>
+    <p>Sorry, we couldn't find the movie you're looking for.</p>
+    <button class="back-button" (click)="goBack()">← Back to Search</button>
+  </div>
+</div>
+
+<!-- Movie Detail Content -->
+<div class="movie-detail" *ngIf="movie && !loading">
+  <!-- Header with breadcrumb -->
+  <app-movie-detail-header [movieTitle]="movie.title" (backClicked)="goBack()">
+  </app-movie-detail-header>
+
+  <!-- Hero section with poster and main info -->
+  <app-movie-hero
+    [movie]="movie"
+    (trailerRequested)="playTrailer()"
+    (reviewRequested)="openReviewModal()"
+  >
+  </app-movie-hero>
+
+  <!-- User review section -->
+  <app-user-review-section
+    [movie]="movie"
+    (editReviewRequested)="openReviewModal()"
+  >
+  </app-user-review-section>
+
+  <!-- Movie information and cast -->
+  <app-movie-info-section [movie]="movie"></app-movie-info-section>
+
+  <!-- Related movies -->
+  <app-related-movies [relatedMovies]="relatedMovies"> </app-related-movies>
+
+  <!-- Video Modal -->
+  <app-video-modal
+    [isOpen]="showVideoModal"
+    [videoUrl]="videoUrl"
+    [title]="videoTitle"
+    (closed)="closeVideoModal()"
+  >
+  </app-video-modal>
+
+  <!-- Review Modal -->
+  <app-review-modal
+    [isOpen]="showReviewModal"
+    [movie]="movie"
+    [existingReview]="getUserReview()"
+    (close)="closeReviewModal()"
+    (reviewSubmitted)="onReviewSubmitted($event)"
+  >
+  </app-review-modal>
+</div>

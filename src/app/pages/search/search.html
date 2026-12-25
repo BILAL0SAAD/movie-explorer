@@ -1,0 +1,88 @@
+<div class="search-page">
+  <!-- Loading State -->
+  <app-loading-spinner
+    *ngIf="loading"
+    size="large"
+    message="Loading your movie collection..."
+    [showMessage]="true"
+  >
+  </app-loading-spinner>
+
+  <!-- Error State -->
+  <app-error-message
+    *ngIf="error && !loading"
+    title="Failed to Load Movies"
+    [message]="errorMessage"
+    icon="🎬"
+    (retry)="onRetryLoad()"
+    (goHome)="onGoHome()"
+  >
+  </app-error-message>
+
+  <!-- Main Content -->
+  <div *ngIf="!loading && !error">
+    <!-- Page Header -->
+    <div class="search-header">
+      <h1>🔍 Discover Movies</h1>
+      <p>Find your next favorite movie from our collection</p>
+    </div>
+
+    <!-- Search Bar Component -->
+    <app-search-bar (searchResults)="onSearchResults($event)"> </app-search-bar>
+
+    <!-- Filters Component -->
+    <app-movie-filters (filtersChanged)="onFiltersChanged($event)">
+    </app-movie-filters>
+
+    <!-- Active Filters Summary -->
+    <div class="active-filters" *ngIf="getFilterSummary()">
+      <div class="filters-summary">
+        <span class="summary-label">Active Filters:</span>
+        <span class="summary-text">{{ getFilterSummary() }}</span>
+      </div>
+    </div>
+
+    <!-- Search Statistics -->
+    <div class="search-stats" *ngIf="currentSearchQuery.length > 0">
+      <div class="stats-content">
+        <span class="search-query"
+          >Searching for: "{{ currentSearchQuery }}"</span
+        >
+        <span class="result-count"
+          >{{ filteredMovies.length }} movies found</span
+        >
+      </div>
+    </div>
+
+    <!-- No Results Message -->
+    <div
+      class="no-results"
+      *ngIf="
+        filteredMovies.length === 0 &&
+        (currentSearchQuery.length > 0 || getFilterSummary())
+      "
+    >
+      <div class="no-results-content">
+        <h3>🎬 No movies found</h3>
+        <p>Try adjusting your search terms or filters</p>
+        <div class="search-suggestions">
+          <p><strong>Suggestions:</strong></p>
+          <ul>
+            <li>Clear some filters to see more results</li>
+            <li>Try different search keywords</li>
+            <li>Expand the rating or year range</li>
+            <li>Select a different genre</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Movie Results -->
+    <app-movie-list
+      [movies]="filteredMovies"
+      [title]="getListTitle()"
+      *ngIf="filteredMovies.length > 0"
+    >
+    </app-movie-list>
+  </div>
+</div>

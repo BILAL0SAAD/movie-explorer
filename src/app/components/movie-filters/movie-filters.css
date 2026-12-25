@@ -1,0 +1,198 @@
+.filters-container {
+  background: var(--bg-secondary); /* Replace white */
+  border-radius: 12px; /* Align with global .card border-radius */
+  box-shadow: 0 4px 6px -1px var(--shadow-light); /* Align with global .card shadow */
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.filters-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  background: var(
+    --primary-color
+  ); /* Replace gradient with primary color for simplicity */
+  color: var(--text-primary); /* Replace white */
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Optional: Add dark mode-specific background for header */
+[data-theme="dark"] .filters-header {
+  background: var(--primary-hover); /* Slightly darker for dark mode */
+}
+
+.filters-header h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.collapse-button {
+  background: rgba(
+    255,
+    255,
+    255,
+    0.2
+  ); /* Keep semi-transparent for flexibility */
+  border: none;
+  color: var(--text-primary); /* Replace white */
+  padding: 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease; /* Align with global button transition */
+  font-size: 0.875rem;
+}
+
+.collapse-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.collapse-button:focus {
+  outline: 2px solid var(--primary-color); /* Align with global focus style */
+  outline-offset: 2px;
+}
+
+.collapse-button.collapsed {
+  transform: rotate(180deg);
+}
+
+.filters-content {
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  transition: all 0.3s ease; /* Align with global transition */
+  max-height: 500px;
+  overflow: hidden;
+}
+
+.filters-content.collapsed {
+  max-height: 0;
+  padding: 0 1.5rem;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filter-label {
+  font-weight: 600;
+  color: var(--text-primary); /* Replace #374151 */
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.filter-select {
+  padding: 0.75rem;
+  border: 2px solid var(--border-color); /* Replace #e5e7eb */
+  border-radius: 8px; /* Align with global input border-radius */
+  font-size: 0.875rem;
+  background: var(--bg-primary); /* Replace white */
+  color: var(--text-primary); /* Ensure text color adapts to theme */
+  transition: border-color 0.2s ease; /* Align with global input transition */
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--primary-color); /* Replace #3b82f6 */
+}
+
+.range-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.range-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.range-input label {
+  font-size: 0.75rem;
+  color: var(--text-secondary); /* Replace #6b7280 */
+  font-weight: 500;
+}
+
+.range-field {
+  padding: 0.5rem;
+  border: 2px solid var(--border-color); /* Replace #e5e7eb */
+  border-radius: 6px;
+  font-size: 0.875rem;
+  background: var(--bg-primary); /* Ensure background adapts to theme */
+  color: var(--text-primary); /* Ensure text color adapts to theme */
+  transition: border-color 0.2s ease; /* Align with global input transition */
+}
+
+.range-field:focus {
+  outline: none;
+  border-color: var(--primary-color); /* Replace #3b82f6 */
+}
+
+.sort-controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.5rem;
+}
+
+.filter-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.reset-button {
+  background: var(--bg-tertiary); /* Replace #f3f4f6 */
+  color: var(--text-primary); /* Replace #374151 */
+  border: 2px solid var(--border-color); /* Replace #e5e7eb */
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px; /* Align with global button border-radius */
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease; /* Align with global button transition */
+}
+
+.reset-button:hover {
+  background: var(--bg-secondary); /* Replace #e5e7eb */
+  transform: translateY(-1px);
+}
+
+.reset-button:focus {
+  outline: 2px solid var(--primary-color); /* Align with global focus style */
+  outline-offset: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .filters-content {
+    grid-template-columns: 1fr;
+  }
+
+  .sort-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .range-inputs {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .filters-content,
+  .collapse-button,
+  .reset-button {
+    transition: none; /* Align with global reduced motion */
+  }
+
+  .collapse-button.collapsed {
+    transform: none; /* Disable rotation for reduced motion */
+  }
+}

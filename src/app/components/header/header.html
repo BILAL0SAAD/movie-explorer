@@ -1,0 +1,53 @@
+<header class="header">
+  <div class="container">
+    <!-- Logo -->
+    <div class="logo">
+      <span class="logo-icon">🎬</span>
+      <span class="logo-text">Movie Explorer</span>
+    </div>
+
+    <!-- Navigation (only show when logged in) -->
+    <nav class="nav" *ngIf="authService.isAuthenticated()">
+      <a routerLink="/search" routerLinkActive="active" class="nav-link">
+        <span>🔍</span>
+        Search
+      </a>
+
+      <a routerLink="/favorites" routerLinkActive="active" class="nav-link">
+        <span>💖</span>
+        Favorites
+        <span class="badge" *ngIf="favoritesService.favoriteCount() > 0">
+          {{ favoritesService.favoriteCount() }}
+        </span>
+      </a>
+
+      <!-- Theme Toggle -->
+      <app-theme-toggle></app-theme-toggle>
+
+      <!-- User Menu -->
+      <div class="user-menu" (click)="toggleProfileDropdown()">
+        <div class="user-avatar">
+          <img
+            *ngIf="authService.user()?.photoURL"
+            [src]="authService.user()?.photoURL"
+            [alt]="authService.getUserDisplayName()"
+          />
+          <span *ngIf="!authService.user()?.photoURL" class="user-initials">
+            {{ authService.getUserInitials() }}
+          </span>
+        </div>
+        <span class="user-name">{{ authService.getUserDisplayName() }}</span>
+        <span class="dropdown-arrow">▼</span>
+
+        <!-- Dropdown Menu -->
+        <div class="dropdown" [class.show]="showProfileDropdown">
+          <div class="dropdown-header">
+            <strong>{{ authService.getUserDisplayName() }}</strong>
+            <small>{{ authService.user()?.email }}</small>
+          </div>
+          <button class="dropdown-item" (click)="logout()">🚪 Sign Out</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>

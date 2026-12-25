@@ -1,0 +1,50 @@
+<!-- components/movie-info-section/movie-info-section.component.html -->
+<div class="movie-details">
+  <div class="section-container">
+    <!-- Cast Section -->
+    <div class="detail-section">
+      <h3 class="section-title">Cast</h3>
+      <div class="cast-grid">
+        <div class="cast-member" *ngFor="let actor of movie.cast">
+          <div class="cast-avatar">
+            <span class="avatar-icon">🎭</span>
+          </div>
+          <div class="cast-info">
+            <span class="cast-name">{{ actor }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Movie Information Section -->
+    <div class="detail-section">
+      <h3 class="section-title">Movie Information</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="info-label">Director</span>
+          <span class="info-value">{{ movie.director }}</span>
+        </div>
+        <div class="info-card">
+          <span class="info-label">Year</span>
+          <span class="info-value">{{ movie.year }}</span>
+        </div>
+        <div class="info-card">
+          <span class="info-label">Duration</span>
+          <span class="info-value">{{ formatDuration(movie.duration) }}</span>
+        </div>
+        <div class="info-card">
+          <span class="info-label">IMDb Rating</span>
+          <span class="info-value">{{ movie.rating }}/10</span>
+        </div>
+        <div class="info-card" *ngIf="getUserReview()">
+          <span class="info-label">Your Rating</span>
+          <span class="info-value">{{ getUserReview().rating }}/5 stars</span>
+        </div>
+        <div class="info-card">
+          <span class="info-label">Genres</span>
+          <span class="info-value">{{ movie.genre.join(", ") }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

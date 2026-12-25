@@ -1,0 +1,67 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h2>🎬 Welcome Back</h2>
+      <p>Sign in to your Movie Explorer account</p>
+    </div>
+
+    <form class="auth-form" (ngSubmit)="onLogin()">
+      <!-- Email Input -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          [(ngModel)]="email"
+          name="email"
+          placeholder="Enter your email"
+          required
+        />
+      </div>
+
+      <!-- Password Input -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Enter your password"
+          required
+        />
+      </div>
+
+      <!-- Error Message -->
+      <div class="error-message" *ngIf="error">
+        {{ error }}
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="auth-button primary"
+        [disabled]="authService.isLoading()"
+      >
+        <span *ngIf="!authService.isLoading()">Sign In</span>
+        <span *ngIf="authService.isLoading()">Signing In...</span>
+      </button>
+
+      <!-- Google Login -->
+      <button
+        type="button"
+        class="auth-button google"
+        (click)="onGoogleLogin()"
+        [disabled]="authService.isLoading()"
+      >
+        <span class="google-icon">🔍</span>
+        Continue with Google
+      </button>
+    </form>
+
+    <!-- Register Link -->
+    <div class="auth-footer">
+      <p>Don't have an account? <a routerLink="/register">Sign up here</a></p>
+    </div>
+  </div>
+</div>

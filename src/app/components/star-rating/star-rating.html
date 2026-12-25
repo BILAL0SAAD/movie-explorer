@@ -1,0 +1,22 @@
+<div class="star-rating-container" [class]="'size-' + size">
+  <div class="stars-wrapper">
+    <span
+      *ngFor="let star of stars; let i = index"
+      class="star-wrapper"
+      (click)="onStarClick(i)"
+      (mouseenter)="onStarHover(i)"
+      (mouseleave)="onMouseLeave()"
+      [attr.aria-label]="'Rate ' + (i + 1) + ' stars'"
+      role="button"
+      [tabindex]="readonly ? -1 : 0"
+    >
+      <span [class]="getStarClass(i)">
+        {{ getStarClass(i).includes("active") ? "⭐" : "☆" }}
+      </span>
+    </span>
+  </div>
+
+  <span class="rating-text" *ngIf="showNumber">
+    {{ rating > 0 ? rating + "/" + maxStars : "No rating" }}
+  </span>
+</div>

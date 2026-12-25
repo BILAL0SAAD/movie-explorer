@@ -1,0 +1,25 @@
+<!-- components/related-movies/related-movies.component.html -->
+<div class="related-movies" *ngIf="relatedMovies.length > 0">
+  <div class="section-container">
+    <h3 class="section-title">Related Movies</h3>
+    <div class="related-grid">
+      <div class="related-card" *ngFor="let relatedMovie of relatedMovies">
+        <div class="related-poster">
+          <img [src]="relatedMovie.poster" [alt]="relatedMovie.title" />
+        </div>
+        <div class="related-info">
+          <h4 class="related-title">{{ relatedMovie.title }}</h4>
+          <p class="related-meta">
+            {{ relatedMovie.year }} • {{ relatedMovie.rating }}/10
+          </p>
+          <button
+            class="view-button"
+            [routerLink]="['/movie', relatedMovie.id]"
+          >
+            View Details
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
