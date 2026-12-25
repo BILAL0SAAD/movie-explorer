@@ -1,6 +1,7 @@
 import { Component, Output, EventEmitter, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { IconComponent } from '../../shared/icon';
 import { MovieService } from '../../core/services/movie';
 
 export interface FilterOptions {
@@ -16,7 +17,7 @@ export interface FilterOptions {
 @Component({
   selector: 'app-movie-filters',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, IconComponent],
   templateUrl: './movie-filters.html',
   styleUrl: './movie-filters.css',
 })

@@ -1,121 +1,152 @@
+/* ============================================================
+   Search / discover page
+   ============================================================ */
+
 .search-page {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem;
-  background: var(--bg-secondary); /* Add this */
-  min-height: 100vh; /* Add this */
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-5) var(--space-8);
 }
 
+/* ---------- header ---------- */
+
 .search-header {
-  text-align: center;
-  margin-bottom: 2rem;
-  background: var(--bg-primary); /* Use theme variable */
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 1px 3px var(--shadow-light);
+  text-align: left;
+  padding-block: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: var(--space-6);
 }
 
 .search-header h1 {
-  font-size: 2rem;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
   font-weight: 700;
-  color: var(--text-primary); /* Use theme variable */
-  margin-bottom: 0.5rem;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
 }
 
 .search-header p {
-  font-size: 1.125rem;
-  color: var(--text-secondary); /* Use theme variable */
-  margin: 0;
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  max-width: 48ch;
 }
 
-.search-stats {
-  background-color: var(--bg-primary); /* Use theme variable */
-  border: 1px solid var(--border-color); /* Use theme variable */
-  border-radius: 8px;
-  padding: 1rem;
-  margin-bottom: 1.5rem;
-  border-left: 4px solid var(--primary-color);
-}
+/* ---------- active filters ---------- */
 
-.stats-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.search-query {
-  font-weight: 500;
-  color: var(--text-primary); /* Use theme variable */
-}
-
-.result-count {
-  color: var(--primary-color);
-  font-weight: 600;
-}
-
-.no-results {
-  text-align: center;
-  padding: 3rem 1rem;
-  background-color: var(--bg-primary); /* Use theme variable */
-  border: 1px solid var(--border-color); /* Use theme variable */
-  border-radius: 12px;
-  margin: 2rem 0;
-}
-
-.no-results-content h3 {
-  font-size: 1.5rem;
-  color: var(--text-primary); /* Use theme variable */
-  margin-bottom: 1rem;
-}
-
-.no-results-content p {
-  color: var(--text-secondary); /* Use theme variable */
-  font-size: 1.125rem;
-  margin-bottom: 1.5rem;
-}
-
-.search-suggestions {
-  background-color: var(--bg-secondary); /* Use theme variable */
-  border: 1px solid var(--border-color); /* Use theme variable */
-  border-radius: 8px;
-  padding: 1.5rem;
-  margin-top: 1.5rem;
-  text-align: left;
-  max-width: 400px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.search-suggestions p {
-  font-weight: 600;
-  color: var(--text-primary); /* Use theme variable */
-  margin-bottom: 0.75rem;
-  font-size: 1rem;
-}
-
-.search-suggestions li {
-  padding: 0.25rem 0;
-  color: var(--text-secondary); /* Use theme variable */
-  font-size: 0.875rem;
-}
-
-/* Add this new style for active filters */
 .active-filters {
-  background: var(--bg-primary); /* Use theme variable */
-  border: 1px solid var(--border-color); /* Use theme variable */
-  border-radius: 8px;
-  padding: 1rem;
-  margin-bottom: 1.5rem;
+  margin-block: var(--space-4);
+}
+
+.filters-summary {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 7px 14px;
+  background: var(--primary-soft);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-size: 0.84rem;
 }
 
 .summary-label {
-  font-weight: 600;
+  font-weight: 650;
   color: var(--primary-color);
 }
 
 .summary-text {
-  color: var(--text-primary); /* Use theme variable */
-  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- search stats ---------- */
+
+.search-stats {
+  margin-block: var(--space-4);
+}
+
+.stats-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.search-query {
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.result-count {
+  font-size: 0.86rem;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- empty state ---------- */
+
+.no-results {
+  display: grid;
+  place-items: center;
+  padding-block: var(--space-8);
+}
+
+.no-results-content {
+  max-width: 420px;
+  text-align: center;
+}
+
+.no-results-content h3 {
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.no-results-content > p {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-5);
+}
+
+.search-suggestions {
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+}
+
+.search-suggestions p {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-2);
+}
+
+.search-suggestions ul {
+  margin: 0;
+  padding-left: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.search-suggestions li {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .search-page {
+    padding: var(--space-5) var(--space-4) var(--space-7);
+  }
+  .stats-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
 }

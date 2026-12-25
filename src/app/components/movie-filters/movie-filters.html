@@ -1,9 +1,9 @@
 <div class="filters-container">
   <!-- Filter Header -->
   <div class="filters-header" (click)="toggleCollapse()">
-    <h3>🎛️ Filters & Sort</h3>
+    <h3>Filters &amp; Sort</h3>
     <button class="collapse-button" [class.collapsed]="isCollapsed">
-      {{ isCollapsed ? "▼" : "▲" }}
+      <app-icon name="chevron-down" [size]="15"></app-icon>
     </button>
   </div>
 
@@ -99,7 +99,7 @@
     <!-- Reset Button -->
     <div class="filter-actions">
       <button class="reset-button" (click)="resetFilters()">
-        🔄 Reset All Filters
+        Reset all filters
       </button>
     </div>
   </div>

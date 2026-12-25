@@ -2,19 +2,17 @@
   <div class="container">
     <!-- Logo -->
     <div class="logo">
-      <span class="logo-icon">🎬</span>
+      <app-icon name="film" [size]="19"></app-icon>
       <span class="logo-text">Movie Explorer</span>
     </div>
 
     <!-- Navigation (only show when logged in) -->
-    <nav class="nav" *ngIf="authService.isAuthenticated()">
+    <nav class="nav" *ngIf="authService.hasAccess()">
       <a routerLink="/search" routerLinkActive="active" class="nav-link">
-        <span>🔍</span>
         Search
       </a>
 
       <a routerLink="/favorites" routerLinkActive="active" class="nav-link">
-        <span>💖</span>
         Favorites
         <span class="badge" *ngIf="favoritesService.favoriteCount() > 0">
           {{ favoritesService.favoriteCount() }}
@@ -32,20 +30,34 @@
             [src]="authService.user()?.photoURL"
             [alt]="authService.getUserDisplayName()"
           />
-          <span *ngIf="!authService.user()?.photoURL" class="user-initials">
+          <span *ngIf="!authService.user()?.photoURL && !authService.isGuest()" class="user-initials">
             {{ authService.getUserInitials() }}
           </span>
+          <app-icon
+            *ngIf="authService.isGuest()"
+            name="user"
+            [size]="16"
+          ></app-icon>
         </div>
         <span class="user-name">{{ authService.getUserDisplayName() }}</span>
-        <span class="dropdown-arrow">▼</span>
+        <app-icon class="dropdown-arrow" name="chevron-down" [size]="14"></app-icon>
 
         <!-- Dropdown Menu -->
         <div class="dropdown" [class.show]="showProfileDropdown">
           <div class="dropdown-header">
             <strong>{{ authService.getUserDisplayName() }}</strong>
-            <small>{{ authService.user()?.email }}</small>
+            <small *ngIf="!authService.isGuest()">{{ authService.user()?.email }}</small>
+            <small *ngIf="authService.isGuest()">Browsing without an account</small>
           </div>
-          <button class="dropdown-item" (click)="logout()">🚪 Sign Out</button>
+          <a
+            *ngIf="authService.isGuest()"
+            class="dropdown-item"
+            routerLink="/register"
+          >Create an account</a>
+          <button class="dropdown-item" (click)="logout()">
+            <app-icon name="logout" [size]="15"></app-icon>
+            {{ authService.isGuest() ? 'Exit guest mode' : 'Sign out' }}
+          </button>
         </div>
       </div>
     </nav>

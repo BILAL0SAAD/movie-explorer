@@ -8,10 +8,12 @@ import { FavoritesService } from '../../../../core/services/favorites';
 import { WatchlistsService } from '../../../../core/services/watchlists';
 import { StarRating } from '../../../../components/star-rating/star-rating';
 
+import { IconComponent } from '../../../../shared/icon';
+
 @Component({
   selector: 'app-movie-hero',
   standalone: true,
-  imports: [CommonModule, StarRating],
+  imports: [CommonModule, StarRating, IconComponent],
   templateUrl: './movie-hero.html',
   styleUrls: ['./movie-hero.css'],
 })
@@ -67,5 +69,17 @@ export class MovieHeroComponent {
 
   removeFromWatchlist(watchlistId: string): void {
     this.watchlistsService.removeMovieFromWatchlist(watchlistId, this.movie.id);
+  }
+
+  /** Keep the hero intact when the poster host is unreachable. */
+  onPosterError(event: Event): void {
+    const img = event.target as HTMLImageElement;
+    const svg =
+      `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450">` +
+      `<rect width="300" height="450" fill="#161b26"/>` +
+      `<g opacity="0.3" fill="none" stroke="#8a93a6" stroke-width="2">` +
+      `<rect x="108" y="190" width="84" height="64" rx="7"/>` +
+      `<path d="M108 212h84M108 232h84M126 190v64M174 190v64"/></g></svg>`;
+    img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
   }
 }

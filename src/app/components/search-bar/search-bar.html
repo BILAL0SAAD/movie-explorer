@@ -2,7 +2,7 @@
   <form class="search-form" (submit)="onSearchSubmit($event)">
     <div class="search-input-group">
       <!-- Search Icon -->
-      <div class="search-icon">🔍</div>
+      <app-icon class="search-icon" name="search" [size]="18"></app-icon>
 
       <!-- Search Input -->
       <input
@@ -22,7 +22,7 @@
         (click)="clearSearch()"
         aria-label="Clear search"
       >
-        ✕
+        <app-icon name="close" [size]="13"></app-icon>
       </button>
     </div>
 
@@ -32,6 +32,6 @@
 
   <!-- Search Tips (only show when empty) -->
   <div class="search-tips" *ngIf="searchQuery.length === 0">
-    <p>💡 Try searching for: "dark knight", "nolan", "action", or "leonardo"</p>
+    <p>Try searching for: "dark knight", "nolan", "action", or "leonardo"</p>
   </div>
 </div>

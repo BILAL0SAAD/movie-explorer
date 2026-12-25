@@ -1,6 +1,6 @@
 <div class="app-layout">
   <!-- Header Component -->
-  <app-header *ngIf="authService.isAuthenticated()"> </app-header>
+  <app-header *ngIf="authService.hasAccess()"> </app-header>
 
   <!-- Main Content Area -->
   <main class="main-content">
@@ -8,5 +8,5 @@
   </main>
 
   <!-- Footer Component - Only show when authenticated -->
-  <app-footer *ngIf="authService.isAuthenticated()"></app-footer>
+  <app-footer *ngIf="authService.hasAccess()"></app-footer>
 </div>

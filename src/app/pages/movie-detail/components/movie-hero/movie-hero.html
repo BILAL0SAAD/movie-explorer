@@ -9,7 +9,11 @@
   <div class="hero-content">
     <!-- Movie Poster -->
     <div class="hero-poster">
-      <img [src]="movie.poster" [alt]="movie.title + ' poster'" />
+      <img
+        [src]="movie.poster"
+        [alt]="movie.title + ' poster'"
+        (error)="onPosterError($event)"
+      />
       <button
         class="favorite-button"
         [class.favorited]="favoritesService.isFavorite(movie.id)"
@@ -20,7 +24,11 @@
             : 'Add to favorites'
         "
       >
-        {{ favoritesService.isFavorite(movie.id) ? "❤️" : "🤍" }}
+        <app-icon
+          name="heart"
+          [size]="18"
+          [solid]="favoritesService.isFavorite(movie.id)"
+        ></app-icon>
       </button>
     </div>
 
@@ -36,7 +44,7 @@
             class="rating-badge"
             [style.background-color]="getRatingColor(movie.rating)"
           >
-            <span class="rating-stars">{{ getRatingStars(movie.rating) }}</span>
+            <app-icon name="star" [size]="14"></app-icon>
             <span class="rating-number">{{ movie.rating }}/10</span>
           </div>
 
@@ -78,22 +86,22 @@
           *ngIf="hasTrailer()"
           (click)="trailerRequested.emit()"
         >
-          <span class="btn-icon">▶️</span>
+          <app-icon name="play" [size]="14"></app-icon>
           <span>Play Trailer</span>
         </button>
 
         <!-- Add Review Button -->
         <button class="action-btn secondary" (click)="reviewRequested.emit()">
-          <span class="btn-icon">⭐</span>
+          <app-icon name="star" [size]="14"></app-icon>
           <span>{{ getUserReview() ? "Edit Review" : "Add Review" }}</span>
         </button>
 
         <!-- Watchlist Dropdown -->
         <div class="watchlist-dropdown">
           <button class="action-btn tertiary watchlist-toggle">
-            <span class="btn-icon">📋</span>
+            <app-icon name="film" [size]="14"></app-icon>
             <span>Add to List</span>
-            <span class="dropdown-arrow">▼</span>
+            <app-icon name="chevron-down" [size]="13"></app-icon>
           </button>
           <div class="watchlist-menu">
             <div
@@ -113,7 +121,7 @@
                   watchlistsService.isMovieInWatchlist(watchlist.id, movie.id)
                 "
               >
-                ✓
+                <app-icon name="check" [size]="13"></app-icon>
               </span>
             </div>
           </div>
@@ -121,9 +129,11 @@
 
         <!-- Favorite Toggle -->
         <button class="action-btn quaternary" (click)="toggleFavorite()">
-          <span class="btn-icon">{{
-            favoritesService.isFavorite(movie.id) ? "❤️" : "🤍"
-          }}</span>
+          <app-icon
+            name="heart"
+            [size]="15"
+            [solid]="favoritesService.isFavorite(movie.id)"
+          ></app-icon>
           <span
             >{{
               favoritesService.isFavorite(movie.id) ? "Remove from" : "Add to"

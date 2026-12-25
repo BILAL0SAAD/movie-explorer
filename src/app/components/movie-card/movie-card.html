@@ -35,7 +35,7 @@
         class="rating-badge"
         [style.background]="getRatingColor(movie.rating)"
       >
-        <span class="rating-stars">{{ getRatingStars(movie.rating) }}</span>
+        <app-icon name="star" [size]="12"></app-icon>
         <span class="rating-number">{{ movie.rating.toFixed(1) }}</span>
       </div>
 
@@ -48,7 +48,11 @@
         [attr.aria-label]="getHeartAriaLabel()"
         type="button"
       >
-        <span class="heart-icon">{{ getHeartIcon() }}</span>
+        <app-icon
+          name="heart"
+          [size]="16"
+          [solid]="favoritesService.isFavorite(movie.id)"
+        ></app-icon>
       </button>
     </div>
 
@@ -102,7 +106,7 @@
         [attr.aria-label]="'View details for ' + movie.title"
         type="button"
       >
-        <span class="action-icon">▶️</span>
+        <app-icon name="play" [size]="13"></app-icon>
         <span>Details</span>
       </button>
       <button
@@ -112,7 +116,11 @@
         [attr.aria-label]="getHeartAriaLabel()"
         type="button"
       >
-        <span class="action-icon">{{ getHeartIcon() }}</span>
+        <app-icon
+          name="heart"
+          [size]="13"
+          [solid]="favoritesService.isFavorite(movie.id)"
+        ></app-icon>
         <span>Favorite</span>
       </button>
     </div>

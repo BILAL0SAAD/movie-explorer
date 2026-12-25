@@ -32,6 +32,11 @@ export class LoginComponent {
     }
   }
 
+  onContinueAsGuest(): void {
+    this.error = '';
+    this.authService.continueAsGuest();
+  }
+
   async onGoogleLogin(): Promise<void> {
     try {
       this.error = '';

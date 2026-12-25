@@ -5,10 +5,12 @@ import { FavoritesService } from '../../core/services/favorites';
 import { AuthService } from '../../core/services/auth';
 import { ThemeToggle } from '../theme-toggle/theme-toggle';
 
+import { IconComponent } from '../../shared/icon';
+
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, ThemeToggle],
+  imports: [CommonModule, RouterLink, RouterLinkActive, ThemeToggle, IconComponent],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })

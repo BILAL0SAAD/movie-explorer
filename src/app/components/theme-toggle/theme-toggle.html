@@ -7,7 +7,7 @@
   <div class="toggle-container">
     <!-- Theme Icon -->
     <span class="theme-icon" [class.dark]="themeService.isDarkMode()">
-      {{ getThemeIcon() }}
+      <app-icon [name]="themeService.isDarkMode() ? 'sun' : 'moon'" [size]="16"></app-icon>
     </span>
 
     <!-- Toggle Switch -->

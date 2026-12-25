@@ -9,8 +9,8 @@ export const authGuard = async () => {
   // Wait for Firebase to finish checking authentication
   await authService.waitForAuthInit();
 
-  if (authService.isAuthenticated()) {
-    console.log('Auth guard: User is authenticated, allowing access');
+  if (authService.hasAccess()) {
+    console.log('Auth guard: access granted');
     return true;
   } else {
     console.log('Auth guard: User not authenticated, redirecting to login');
@@ -27,9 +27,8 @@ export const guestGuard = async () => {
   await authService.waitForAuthInit();
 
   if (!authService.isAuthenticated()) {
-    console.log(
-      'Guest guard: User not authenticated, allowing access to auth pages'
-    );
+    // Guests may still reach the auth pages to create a real account.
+    console.log('Guest guard: allowing access to auth pages');
     return true;
   } else {
     console.log('Guest guard: User is authenticated, redirecting to search');

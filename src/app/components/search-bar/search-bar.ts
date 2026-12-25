@@ -1,11 +1,12 @@
 import { Component, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { IconComponent } from '../../shared/icon';
 
 @Component({
   selector: 'app-search-bar',
   standalone: true,
-  imports: [CommonModule, FormsModule], // Add FormsModule for ngModel
+  imports: [CommonModule, FormsModule, IconComponent], // Add FormsModule for ngModel
   templateUrl: './search-bar.html',
   styleUrl: './search-bar.css',
 })

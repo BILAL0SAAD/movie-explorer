@@ -19,18 +19,27 @@ export interface AppUser {
   photoURL: string | null;
 }
 
+const GUEST_KEY = 'movie-explorer:guest';
+
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
   // Signals for reactive auth state
   private currentUser = signal<AppUser | null>(null);
+  private guest = signal<boolean>(
+    typeof localStorage !== 'undefined' && localStorage.getItem(GUEST_KEY) === '1'
+  );
   private loading = signal(false);
   private authInitialized = signal(false); // Add this - tracks if Firebase auth has finished checking
 
   // Computed signals
   user = computed(() => this.currentUser());
   isAuthenticated = computed(() => this.currentUser() !== null);
+  /** Browsing without an account. */
+  isGuest = computed(() => this.guest());
+  /** Signed in, or browsing as a guest — what the route guard checks. */
+  hasAccess = computed(() => this.currentUser() !== null || this.guest());
   isLoading = computed(() => this.loading());
   isAuthInitialized = computed(() => this.authInitialized()); // Add this
 
@@ -40,6 +49,7 @@ export class AuthService {
       console.log('Auth state changed:', user ? 'User logged in' : 'No user');
 
       if (user) {
+        this.setGuest(false);
         this.currentUser.set({
           uid: user.uid,
           email: user.email,
@@ -131,9 +141,29 @@ export class AuthService {
     }
   }
 
+  /** Enter the app without an account. Favourites are kept on this device only. */
+  continueAsGuest(): void {
+    this.setGuest(true);
+    this.router.navigate(['/search']);
+  }
+
+  private setGuest(value: boolean): void {
+    this.guest.set(value);
+    try {
+      if (value) {
+        localStorage.setItem(GUEST_KEY, '1');
+      } else {
+        localStorage.removeItem(GUEST_KEY);
+      }
+    } catch {
+      // storage unavailable (private mode) - guest state stays in memory
+    }
+  }
+
   // Logout
   async logout(): Promise<void> {
     try {
+      this.setGuest(false);
       await signOut(this.auth);
       this.router.navigate(['/login']);
       console.log('User logged out');
@@ -144,6 +174,7 @@ export class AuthService {
 
   // Get user display info
   getUserDisplayName(): string {
+    if (this.guest()) return 'Guest';
     const user = this.currentUser();
     return user?.displayName || user?.email?.split('@')[0] || 'User';
   }
